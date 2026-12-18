@@ -1,0 +1,17 @@
+[project]
+name = "laravelpy-ai"
+description = "Optional AI SDK: Text generation, embeddings, tool calling, agent workflows"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "httpx",
+]
+
+[tool.poetry.scripts]

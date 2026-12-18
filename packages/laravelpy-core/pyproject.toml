@@ -1,0 +1,21 @@
+[project]
+name = "laravelpy-core"
+description = "Core LaravelPy framework: Application, Service Container, Kernels"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["laravelpy_core*"]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]
+# No CLI scripts in core - provided by laravelpy-cli

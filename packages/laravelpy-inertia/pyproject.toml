@@ -1,0 +1,18 @@
+[project]
+name = "laravelpy-inertia"
+description = "Inertia.js integration: Initial page responses, X-Inertia requests, shared props"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]

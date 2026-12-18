@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: laravelpy-auth
+Version: 0.1.0
+Summary: Authentication: Guards, Providers, Session, Token
+Requires-Python: >=3.12
+Requires-Dist: laravelpy-core

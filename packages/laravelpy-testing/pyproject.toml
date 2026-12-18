@@ -1,0 +1,24 @@
+[project]
+name = "laravelpy-testing"
+description = "Testing helpers: Assertions, test client, database helpers"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest",
+    "httpx",
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "pytest-asyncio",
+    "pytest-xdist",
+    "factory-boy",
+    "faker",
+]
+
+[tool.poetry.scripts]

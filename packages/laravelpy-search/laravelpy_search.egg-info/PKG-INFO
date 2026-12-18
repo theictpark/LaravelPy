@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: laravelpy-search
+Version: 0.1.0
+Summary: Search abstraction and engine adapters for LaravelPy
+Requires-Python: >=3.12

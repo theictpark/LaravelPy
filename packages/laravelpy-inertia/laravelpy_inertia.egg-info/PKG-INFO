@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: laravelpy-inertia
+Version: 0.1.0
+Summary: Inertia.js integration: Initial page responses, X-Inertia requests, shared props
+Requires-Python: >=3.12
+Requires-Dist: laravelpy-core

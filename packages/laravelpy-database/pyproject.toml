@@ -1,0 +1,24 @@
+[project]
+name = "laravelpy-database"
+description = "Database layer: Query Builder, ORM, Migrations"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "laravelpy-core",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["laravelpy_database*"]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "alembic>=1.12",
+]
+
+[tool.poetry.scripts]

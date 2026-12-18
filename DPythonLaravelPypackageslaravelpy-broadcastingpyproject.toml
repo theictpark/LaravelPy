@@ -1,0 +1,19 @@
+[project]
+name = "laravelpy-broadcasting"
+description = "Broadcasting: Channels, events, Redis pub/sub, WebSocket integration"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "redis",
+]
+
+[tool.poetry.scripts]

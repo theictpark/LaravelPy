@@ -1,0 +1,10 @@
+pyproject.toml
+laravelpy_api_resources/__init__.py
+laravelpy_api_resources/json_api_resource.py
+laravelpy_api_resources/json_resource.py
+laravelpy_api_resources/resource_collection.py
+laravelpy_api_resources.egg-info/PKG-INFO
+laravelpy_api_resources.egg-info/SOURCES.txt
+laravelpy_api_resources.egg-info/dependency_links.txt
+laravelpy_api_resources.egg-info/requires.txt
+laravelpy_api_resources.egg-info/top_level.txt

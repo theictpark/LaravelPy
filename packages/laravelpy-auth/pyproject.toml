@@ -1,0 +1,22 @@
+[project]
+name = "laravelpy-auth"
+description = "Authentication: Guards, Providers, Session, Token"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["laravelpy_auth*"]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]

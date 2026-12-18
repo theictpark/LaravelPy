@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: laravelpy-events
+Version: 0.1.0
+Summary: Event dispatcher: Listeners, Subscribers, Queued Events
+Requires-Python: >=3.12
+Requires-Dist: laravelpy-core

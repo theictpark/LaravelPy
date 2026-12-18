@@ -1,0 +1,320 @@
+{
+  ".claude/settings.local.json": {
+    "mtime": 1797405119.0823267,
+    "seen": 1797405141.69847,
+    "ast_hash": "4a8e7455a279ae69c8a16fe03959efd1",
+    "semantic_hash": "4a8e7455a279ae69c8a16fe03959efd1"
+  },
+  "packages/laravelpy-ai/pyproject.toml": {
+    "mtime": 1797160497.928508,
+    "seen": 1797327128.4276166,
+    "ast_hash": "6d49603146bd1f1b8a444640ed245870",
+    "semantic_hash": "6d49603146bd1f1b8a444640ed245870"
+  },
+  "packages/laravelpy-auth/__init__.py": {
+    "mtime": 1797315341.6077724,
+    "seen": 1797327128.4276166,
+    "ast_hash": "c6427579824b31bbabf706c43de61b1c",
+    "semantic_hash": "c6427579824b31bbabf706c43de61b1c"
+  },
+  "packages/laravelpy-auth/cookie_guard.py": {
+    "mtime": 1797315469.7919514,
+    "seen": 1797327128.4276166,
+    "ast_hash": "d9efe5afef35bef3a289066fa6288577",
+    "semantic_hash": "d9efe5afef35bef3a289066fa6288577"
+  },
+  "packages/laravelpy-auth/gates.py": {
+    "mtime": 1797320190.4172132,
+    "seen": 1797327128.4286163,
+    "ast_hash": "a172667d7d7c1342ab9eefd325c8d0f0",
+    "semantic_hash": "a172667d7d7c1342ab9eefd325c8d0f0"
+  },
+  "packages/laravelpy-auth/pyproject.toml": {
+    "mtime": 1797160440.9038622,
+    "seen": 1797327128.4286163,
+    "ast_hash": "e8cfb4cc826312a85f630886666b9182",
+    "semantic_hash": "e8cfb4cc826312a85f630886666b9182"
+  },
+  "packages/laravelpy-auth/session.py": {
+    "mtime": 1797315641.0613656,
+    "seen": 1797327128.4286163,
+    "ast_hash": "5b49acdbde1aa54ec25d330795b62d7c",
+    "semantic_hash": "5b49acdbde1aa54ec25d330795b62d7c"
+  },
+  "packages/laravelpy-auth/session_guard.py": {
+    "mtime": 1797315455.140033,
+    "seen": 1797327128.4296153,
+    "ast_hash": "ad241c6d7d77a3c719eccd3875c683f3",
+    "semantic_hash": "ad241c6d7d77a3c719eccd3875c683f3"
+  },
+  "packages/laravelpy-broadcasting/pyproject.toml": {
+    "mtime": 1797160487.6726844,
+    "seen": 1797327128.4296153,
+    "ast_hash": "96ef14f9c699ec37e67e896abab9e183",
+    "semantic_hash": "96ef14f9c699ec37e67e896abab9e183"
+  },
+  "packages/laravelpy-cache/pyproject.toml": {
+    "mtime": 1797160445.749252,
+    "seen": 1797327128.4296153,
+    "ast_hash": "fe1eb0529e750f6d1b90ffc0bd39475e",
+    "semantic_hash": "fe1eb0529e750f6d1b90ffc0bd39475e"
+  },
+  "packages/laravelpy-cli/pyproject.toml": {
+    "mtime": 1797160429.7738507,
+    "seen": 1797327128.4296153,
+    "ast_hash": "2c50a1d142f9aa1bd27c9b7af501c554",
+    "semantic_hash": "2c50a1d142f9aa1bd27c9b7af501c554"
+  },
+  "packages/laravelpy-core/pyproject.toml": {
+    "mtime": 1797331822.1851728,
+    "seen": 1797405141.7015054,
+    "ast_hash": "773bea40e452e741021a8e414fe68201",
+    "semantic_hash": "773bea40e452e741021a8e414fe68201"
+  },
+  "packages/laravelpy-database/pyproject.toml": {
+    "mtime": 1797331877.5961509,
+    "seen": 1797405141.7015054,
+    "ast_hash": "2adc315d4b856fd6b4b892ae4748b299",
+    "semantic_hash": "2adc315d4b856fd6b4b892ae4748b299"
+  },
+  "packages/laravelpy-filesystem/pyproject.toml": {
+    "mtime": 1797160477.1038687,
+    "seen": 1797327128.4356165,
+    "ast_hash": "acb258f229fc8c41258e75bc4538ca11",
+    "semantic_hash": "acb258f229fc8c41258e75bc4538ca11"
+  },
+  "packages/laravelpy-inertia/pyproject.toml": {
+    "mtime": 1797160503.8838346,
+    "seen": 1797327128.4366157,
+    "ast_hash": "edda93715e9d4e4fad097957d38645fc",
+    "semantic_hash": "edda93715e9d4e4fad097957d38645fc"
+  },
+  "packages/laravelpy-mail/pyproject.toml": {
+    "mtime": 1797160521.1891844,
+    "seen": 1797327128.4366157,
+    "ast_hash": "e47059c3889aaf025a34c1e3087496fc",
+    "semantic_hash": "e47059c3889aaf025a34c1e3087496fc"
+  },
+  "packages/laravelpy-notifications/pyproject.toml": {
+    "mtime": 1797160483.4069812,
+    "seen": 1797327128.4366157,
+    "ast_hash": "809ba6f4beac4f284790f4e8a2f4699c",
+    "semantic_hash": "809ba6f4beac4f284790f4e8a2f4699c"
+  },
+  "packages/laravelpy-queue/pyproject.toml": {
+    "mtime": 1797160451.185038,
+    "seen": 1797327128.437616,
+    "ast_hash": "faff0d45d96cfe319c3e8b803ec8f23a",
+    "semantic_hash": "faff0d45d96cfe319c3e8b803ec8f23a"
+  },
+  "packages/laravelpy-scheduling/pyproject.toml": {
+    "mtime": 1797160492.6211839,
+    "seen": 1797327128.437616,
+    "ast_hash": "072f9112ad816b31b9ba8b6e1121c30e",
+    "semantic_hash": "072f9112ad816b31b9ba8b6e1121c30e"
+  },
+  "packages/laravelpy-testing/pyproject.toml": {
+    "mtime": 1797160508.535089,
+    "seen": 1797327128.437616,
+    "ast_hash": "a6c3c3af3ac05236b8b6d96d50c4f85b",
+    "semantic_hash": "a6c3c3af3ac05236b8b6d96d50c4f85b"
+  },
+  "pyproject.toml": {
+    "mtime": 1797160420.6818795,
+    "seen": 1797327128.4386206,
+    "ast_hash": "7be0e2617c12a98f9bcc36d309af6f9d",
+    "semantic_hash": "7be0e2617c12a98f9bcc36d309af6f9d"
+  },
+  "test_csrf.py": {
+    "mtime": 1797332120.8090968,
+    "seen": 1797405141.704471,
+    "ast_hash": "ee6a3910e6e1b374d8adc343240a69bb",
+    "semantic_hash": "ee6a3910e6e1b374d8adc343240a69bb"
+  },
+  "tests/__init__.py": {
+    "mtime": 1797160525.6431115,
+    "seen": 1797327128.4386206,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "packages/laravelpy-core/laravelpy_core/__init__.py": {
+    "mtime": 1797327896.6983604,
+    "seen": 1797405141.7015054,
+    "ast_hash": "f59d7a3dbb0ae263e9c2285b1974d163",
+    "semantic_hash": "f59d7a3dbb0ae263e9c2285b1974d163"
+  },
+  "packages/laravelpy-core/laravelpy_core/application.py": {
+    "mtime": 1797162266.0398455,
+    "seen": 1797405141.7015054,
+    "ast_hash": "90a8ae298ed797150674ba7bffdddd80",
+    "semantic_hash": "90a8ae298ed797150674ba7bffdddd80"
+  },
+  "packages/laravelpy-core/laravelpy_core/container.py": {
+    "mtime": 1797160823.7803934,
+    "seen": 1797405141.7015054,
+    "ast_hash": "4e93496cfb516011f876e636770d0c1d",
+    "semantic_hash": "4e93496cfb516011f876e636770d0c1d"
+  },
+  "packages/laravelpy-core/laravelpy_core/controller.py": {
+    "mtime": 1797327495.9137633,
+    "seen": 1797405141.7015054,
+    "ast_hash": "3b33f5a7cf50a00ee844c67985f6d18c",
+    "semantic_hash": "3b33f5a7cf50a00ee844c67985f6d18c"
+  },
+  "packages/laravelpy-core/laravelpy_core/cors.py": {
+    "mtime": 1797316866.7928555,
+    "seen": 1797405141.7015054,
+    "ast_hash": "c841d8248b90308f4ca2511404be9971",
+    "semantic_hash": "c841d8248b90308f4ca2511404be9971"
+  },
+  "packages/laravelpy-core/laravelpy_core/exceptions.py": {
+    "mtime": 1797160660.0421405,
+    "seen": 1797405141.7015054,
+    "ast_hash": "93940c2518b0934cb71aa464739e2b72",
+    "semantic_hash": "93940c2518b0934cb71aa464739e2b72"
+  },
+  "packages/laravelpy-core/laravelpy_core/form_request.py": {
+    "mtime": 1797327844.0183918,
+    "seen": 1797405141.7015054,
+    "ast_hash": "df88981e4dc6bbd912c30e0f86213c56",
+    "semantic_hash": "df88981e4dc6bbd912c30e0f86213c56"
+  },
+  "packages/laravelpy-core/laravelpy_core/http_kernel.py": {
+    "mtime": 1797169611.611793,
+    "seen": 1797405141.7015054,
+    "ast_hash": "f3465763534f97336e882811c2c4b353",
+    "semantic_hash": "f3465763534f97336e882811c2c4b353"
+  },
+  "packages/laravelpy-core/laravelpy_core/middleware.py": {
+    "mtime": 1797216051.61928,
+    "seen": 1797405141.7015054,
+    "ast_hash": "d009d8e1bc824159db62360eb99bb8d5",
+    "semantic_hash": "d009d8e1bc824159db62360eb99bb8d5"
+  },
+  "packages/laravelpy-core/laravelpy_core/middleware_groups.py": {
+    "mtime": 1797321779.713308,
+    "seen": 1797405141.7015054,
+    "ast_hash": "bef33342a4b6113106e1aad1eab76b8f",
+    "semantic_hash": "bef33342a4b6113106e1aad1eab76b8f"
+  },
+  "packages/laravelpy-core/laravelpy_core/rate_limiter.py": {
+    "mtime": 1797319197.1646812,
+    "seen": 1797405141.7015054,
+    "ast_hash": "b623f33b0cb8e4d54ce5789ecc16c590",
+    "semantic_hash": "b623f33b0cb8e4d54ce5789ecc16c590"
+  },
+  "packages/laravelpy-core/laravelpy_core/request_size_limits_middleware.py": {
+    "mtime": 1797322303.1297612,
+    "seen": 1797405141.7015054,
+    "ast_hash": "95c9577d46952b84e0dbf190d07cbfa1",
+    "semantic_hash": "95c9577d46952b84e0dbf190d07cbfa1"
+  },
+  "packages/laravelpy-core/laravelpy_core/responses.py": {
+    "mtime": 1797160648.6056418,
+    "seen": 1797405141.7015054,
+    "ast_hash": "b98dee8e081cf7d656b55a308f6b4337",
+    "semantic_hash": "b98dee8e081cf7d656b55a308f6b4337"
+  },
+  "packages/laravelpy-core/laravelpy_core/routing.py": {
+    "mtime": 1797258068.1596842,
+    "seen": 1797405141.7015054,
+    "ast_hash": "f2d6645ff2aa69d30c4aaa9d8792b09e",
+    "semantic_hash": "f2d6645ff2aa69d30c4aaa9d8792b09e"
+  },
+  "packages/laravelpy-core/laravelpy_core/secure_cookie_defaults.py": {
+    "mtime": 1797322317.3742979,
+    "seen": 1797405141.7015054,
+    "ast_hash": "82a2f10dc15ac9e1b57b6f7f6b956b84",
+    "semantic_hash": "82a2f10dc15ac9e1b57b6f7f6b956b84"
+  },
+  "packages/laravelpy-core/laravelpy_core/security_headers.py": {
+    "mtime": 1797319530.7693934,
+    "seen": 1797405141.7015054,
+    "ast_hash": "f0948a71f9b3ea644421e295cb4db6a8",
+    "semantic_hash": "f0948a71f9b3ea644421e295cb4db6a8"
+  },
+  "packages/laravelpy-core/laravelpy_core/trusted_proxy_middleware.py": {
+    "mtime": 1797322285.402208,
+    "seen": 1797405141.7015054,
+    "ast_hash": "956ca89539a6912242de3a6885dab5c5",
+    "semantic_hash": "956ca89539a6912242de3a6885dab5c5"
+  },
+  "packages/laravelpy-core/laravelpy_core/view.py": {
+    "mtime": 1797327673.272114,
+    "seen": 1797405141.7015054,
+    "ast_hash": "acd3dcdb3f0bea1bb4047f0bcbd82f43",
+    "semantic_hash": "acd3dcdb3f0bea1bb4047f0bcbd82f43"
+  },
+  "packages/laravelpy-database/laravelpy_database/__init__.py": {
+    "mtime": 1797328586.058913,
+    "seen": 1797405141.7015054,
+    "ast_hash": "53f4294f9e3a85465e9f4c8d4ac4d716",
+    "semantic_hash": "53f4294f9e3a85465e9f4c8d4ac4d716"
+  },
+  "packages/laravelpy-database/laravelpy_database/connection.py": {
+    "mtime": 1797328740.2840223,
+    "seen": 1797405141.7015054,
+    "ast_hash": "8a40bad62220d032224bcf5f6c415524",
+    "semantic_hash": "8a40bad62220d032224bcf5f6c415524"
+  },
+  "packages/laravelpy-database/laravelpy_database/eloquent.py": {
+    "mtime": 1797400390.4362917,
+    "seen": 1797405141.7015054,
+    "ast_hash": "04d199500cd92a7c260cddbf49778fa2",
+    "semantic_hash": "04d199500cd92a7c260cddbf49778fa2"
+  },
+  "packages/laravelpy-database/laravelpy_database/grammar.py": {
+    "mtime": 1797329258.4092464,
+    "seen": 1797405141.7015054,
+    "ast_hash": "a312b678d69310e9cd01f8241f41670d",
+    "semantic_hash": "a312b678d69310e9cd01f8241f41670d"
+  },
+  "packages/laravelpy-database/laravelpy_database/migrations.py": {
+    "mtime": 1797330635.34999,
+    "seen": 1797405141.7015054,
+    "ast_hash": "9f6dd38edee0c4514f997c9f3afb268c",
+    "semantic_hash": "9f6dd38edee0c4514f997c9f3afb268c"
+  },
+  "packages/laravelpy-database/laravelpy_database/pagination.py": {
+    "mtime": 1797330547.9757202,
+    "seen": 1797405141.7015054,
+    "ast_hash": "3b7427d75cec55c9da8913df00f79f10",
+    "semantic_hash": "3b7427d75cec55c9da8913df00f79f10"
+  },
+  "packages/laravelpy-database/laravelpy_database/query.py": {
+    "mtime": 1797335778.9144542,
+    "seen": 1797405141.7015054,
+    "ast_hash": "8dee9e1b67bdb07c2f40045a675df3c7",
+    "semantic_hash": "8dee9e1b67bdb07c2f40045a675df3c7"
+  },
+  "packages/laravelpy-database/laravelpy_database/relations.py": {
+    "mtime": 1797334981.979919,
+    "seen": 1797405141.7015054,
+    "ast_hash": "410b050070808ea32fa6b0802a2b69f2",
+    "semantic_hash": "410b050070808ea32fa6b0802a2b69f2"
+  },
+  "packages/laravelpy-database/laravelpy_database/schema.py": {
+    "mtime": 1797329904.1937292,
+    "seen": 1797405141.7015054,
+    "ast_hash": "d7df1ef930ba4ae507bdd27e5756b500",
+    "semantic_hash": "d7df1ef930ba4ae507bdd27e5756b500"
+  },
+  "packages/laravelpy-database/laravelpy_database/seeders.py": {
+    "mtime": 1797330742.3678222,
+    "seen": 1797405141.7015054,
+    "ast_hash": "913ac2078e4b8c2b627d099c8420c3c7",
+    "semantic_hash": "913ac2078e4b8c2b627d099c8420c3c7"
+  },
+  "packages/laravelpy-database/tests/test_eloquent.py": {
+    "mtime": 1797400279.618972,
+    "seen": 1797405141.7015054,
+    "ast_hash": "4c01a9efb88ba60597abe009612204ab",
+    "semantic_hash": "4c01a9efb88ba60597abe009612204ab"
+  },
+  "packages/laravelpy-database/tests/test_query_builder.py": {
+    "mtime": 1797335297.303063,
+    "seen": 1797405141.7015054,
+    "ast_hash": "d1388a6fe8d6b5221acf3819045802a5",
+    "semantic_hash": "d1388a6fe8d6b5221acf3819045802a5"
+  }
+}

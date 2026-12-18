@@ -1,0 +1,20 @@
+[project]
+name = "laravelpy-notifications"
+description = "Notifications: Mail, Database, Broadcast channels"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+    "laravelpy-mail",
+    "laravelpy-queue",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]

@@ -1,0 +1,8 @@
+pyproject.toml
+laravelpy_inertia/__init__.py
+laravelpy_inertia.egg-info/PKG-INFO
+laravelpy_inertia.egg-info/SOURCES.txt
+laravelpy_inertia.egg-info/dependency_links.txt
+laravelpy_inertia.egg-info/requires.txt
+laravelpy_inertia.egg-info/top_level.txt
+tests/test_inertia.py

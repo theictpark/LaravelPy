@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: laravelpy-queue
+Version: 0.1.0
+Summary: Queue manager: Jobs, Workers, Connections
+Requires-Python: >=3.12
+Requires-Dist: laravelpy-core

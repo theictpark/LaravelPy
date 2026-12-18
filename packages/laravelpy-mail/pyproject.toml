@@ -1,0 +1,21 @@
+[project]
+name = "laravelpy-mail"
+description = "Mail: SMTP transport, templates, attachments, queued mail"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+    "laravelpy-queue",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "aiosmtplib",
+    "boto3",
+]
+
+[tool.poetry.scripts]

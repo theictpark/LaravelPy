@@ -1,0 +1,7 @@
+pyproject.toml
+laravelpy_search/__init__.py
+laravelpy_search.egg-info/PKG-INFO
+laravelpy_search.egg-info/SOURCES.txt
+laravelpy_search.egg-info/dependency_links.txt
+laravelpy_search.egg-info/top_level.txt
+tests/test_search.py

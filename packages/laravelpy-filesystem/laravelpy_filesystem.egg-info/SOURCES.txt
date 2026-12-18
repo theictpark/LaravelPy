@@ -1,0 +1,8 @@
+pyproject.toml
+laravelpy_filesystem/__init__.py
+laravelpy_filesystem.egg-info/PKG-INFO
+laravelpy_filesystem.egg-info/SOURCES.txt
+laravelpy_filesystem.egg-info/dependency_links.txt
+laravelpy_filesystem.egg-info/requires.txt
+laravelpy_filesystem.egg-info/top_level.txt
+tests/test_filesystem.py

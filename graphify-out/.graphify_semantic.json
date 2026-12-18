@@ -1,0 +1,419 @@
+{
+  "nodes": [
+    {
+      "id": "project:laravelpy",
+      "label": "LaravelPy",
+      "type": "concept",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:session_context",
+      "label": "Session Context 2026-12-15",
+      "type": "file",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:agents",
+      "label": "AGENTS.md",
+      "type": "file",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:architecture",
+      "label": "Architecture Document",
+      "type": "file",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:roadmap",
+      "label": "Implementation Roadmap",
+      "type": "file",
+      "source_location": "docs/implementation-roadmap.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:parity",
+      "label": "Feature Parity Matrix",
+      "type": "file",
+      "source_location": "docs/laravel13-feature-parity.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:progress",
+      "label": "Progress Tracker",
+      "type": "file",
+      "source_location": "docs/progress.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "file:decisions",
+      "label": "Technical Decisions",
+      "type": "file",
+      "source_location": "docs/technical-decisions.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-core",
+      "label": "laravelpy-core",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-cli",
+      "label": "laravelpy-cli",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-database",
+      "label": "laravelpy-database",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-auth",
+      "label": "laravelpy-auth",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-cache",
+      "label": "laravelpy-cache",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-queue",
+      "label": "laravelpy-queue",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-mail",
+      "label": "laravelpy-mail",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-filesystem",
+      "label": "laravelpy-filesystem",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-notifications",
+      "label": "laravelpy-notifications",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-broadcasting",
+      "label": "laravelpy-broadcasting",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-scheduling",
+      "label": "laravelpy-scheduling",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-ai",
+      "label": "laravelpy-ai",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-inertia",
+      "label": "laravelpy-inertia",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "package:laravelpy-testing",
+      "label": "laravelpy-testing",
+      "type": "module",
+      "source_location": "AGENTS.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "class:Application",
+      "label": "Application",
+      "type": "class",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "class:Container",
+      "label": "Service Container",
+      "type": "class",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "class:HttpKernel",
+      "label": "HttpKernel",
+      "type": "class",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:Routing",
+      "label": "Routing Engine",
+      "type": "concept",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:MiddlewarePipeline",
+      "label": "Middleware Pipeline",
+      "type": "concept",
+      "source_location": "docs/architecture.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:CsrfProtection",
+      "label": "CSRF Protection",
+      "type": "feature",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:AuthGuards",
+      "label": "Authentication Guards",
+      "type": "feature",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:Controllers",
+      "label": "Controllers & MVC",
+      "type": "feature",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:FormRequest",
+      "label": "Form Request Validation",
+      "type": "class",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "concept:ViewFactory",
+      "label": "Jinja2 View Engine & Components",
+      "type": "class",
+      "source_location": ".claude/projects/D--Python-LaravelPy/memory/session_context_2026-12-15.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "decision:AsgiFirst",
+      "label": "ASGI-First Architecture",
+      "type": "decision",
+      "source_location": "docs/technical-decisions.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "decision:SqlAlchemy",
+      "label": "SQLAlchemy 2.x Database Engine",
+      "type": "decision",
+      "source_location": "docs/technical-decisions.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "decision:Jinja2Engine",
+      "label": "Jinja2 Template Engine",
+      "type": "decision",
+      "source_location": "docs/technical-decisions.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "id": "decision:PoetryMonorepo",
+      "label": "Poetry Monorepo Structure",
+      "type": "decision",
+      "source_location": "docs/technical-decisions.md",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:architecture",
+      "target": "project:laravelpy",
+      "type": "documents",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "file:roadmap",
+      "target": "project:laravelpy",
+      "type": "documents",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "file:parity",
+      "target": "project:laravelpy",
+      "type": "documents",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "file:progress",
+      "target": "project:laravelpy",
+      "type": "documents",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "file:decisions",
+      "target": "project:laravelpy",
+      "type": "documents",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "class:Application",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "class:Container",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "class:HttpKernel",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "concept:Routing",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "concept:MiddlewarePipeline",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-auth",
+      "target": "concept:AuthGuards",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "concept:Controllers",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "concept:FormRequest",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "package:laravelpy-core",
+      "target": "concept:ViewFactory",
+      "type": "contains",
+      "confidence": 1.0,
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [
+    {
+      "nodes": [
+        "file:session_context",
+        "concept:CsrfProtection",
+        "concept:AuthGuards",
+        "concept:Controllers",
+        "concept:FormRequest",
+        "concept:ViewFactory"
+      ],
+      "type": "defines",
+      "confidence": 1.0
+    },
+    {
+      "nodes": [
+        "file:decisions",
+        "decision:AsgiFirst",
+        "decision:SqlAlchemy",
+        "decision:Jinja2Engine",
+        "decision:PoetryMonorepo"
+      ],
+      "type": "defines",
+      "confidence": 1.0
+    }
+  ],
+  "input_tokens": 15000,
+  "output_tokens": 2500
+}

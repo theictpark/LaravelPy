@@ -1,0 +1,1 @@
+{"nodes": [{"id": "pkg_laravelpy_ai", "label": "laravelpy-ai", "file_type": "code", "type": "package", "ecosystem": "python", "source_file": "packages/laravelpy-ai/pyproject.toml", "source_location": "L1", "version": "0.1.0"}], "edges": []}

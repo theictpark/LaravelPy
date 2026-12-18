@@ -1,0 +1,18 @@
+[project]
+name = "laravelpy-queue"
+description = "Queue manager: Jobs, Workers, Connections"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]

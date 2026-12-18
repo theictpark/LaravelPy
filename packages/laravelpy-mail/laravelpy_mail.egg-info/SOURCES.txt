@@ -1,0 +1,13 @@
+pyproject.toml
+laravelpy_mail/__init__.py
+laravelpy_mail/fake.py
+laravelpy_mail/mailable.py
+laravelpy_mail/manager.py
+laravelpy_mail/message.py
+laravelpy_mail/transport.py
+laravelpy_mail.egg-info/PKG-INFO
+laravelpy_mail.egg-info/SOURCES.txt
+laravelpy_mail.egg-info/dependency_links.txt
+laravelpy_mail.egg-info/requires.txt
+laravelpy_mail.egg-info/top_level.txt
+tests/test_mail.py

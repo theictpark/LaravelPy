@@ -1,0 +1,20 @@
+[project]
+name = "laravelpy-search"
+description = "Search abstraction and engine adapters for LaravelPy"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["laravelpy_search*"]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]
+# No CLI scripts in search - provided by laravelpy-cli

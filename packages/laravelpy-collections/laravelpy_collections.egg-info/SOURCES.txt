@@ -1,0 +1,10 @@
+pyproject.toml
+laravelpy_collections/__init__.py
+laravelpy_collections/collection.py
+laravelpy_collections/higher_order.py
+laravelpy_collections/lazy_collection.py
+laravelpy_collections.egg-info/PKG-INFO
+laravelpy_collections.egg-info/SOURCES.txt
+laravelpy_collections.egg-info/dependency_links.txt
+laravelpy_collections.egg-info/requires.txt
+laravelpy_collections.egg-info/top_level.txt

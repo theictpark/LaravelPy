@@ -1,0 +1,19 @@
+[project]
+name = "laravelpy-http-client"
+description = "HTTP Client: GET, POST, PUT, PATCH, DELETE, headers, auth, query params, JSON/form/multipart, timeouts, retries, fakes"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "httpx",
+]
+
+[tool.poetry.scripts]

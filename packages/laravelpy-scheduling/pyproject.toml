@@ -1,0 +1,18 @@
+[project]
+name = "laravelpy-scheduling"
+description = "Task Scheduling: Cron expressions, intervals, timezone support"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "laravelpy-core",
+]
+
+[tool.poetry.group.dev]
+name = "development"
+dependencies = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.poetry.scripts]

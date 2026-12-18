@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: laravelpy-api-resources
+Version: 0.1.0
+Summary: API Resources: JsonResource, ResourceCollection, JSON:API document format
+Requires-Python: >=3.12
+Requires-Dist: laravelpy-core

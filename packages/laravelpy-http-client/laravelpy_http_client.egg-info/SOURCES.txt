@@ -1,0 +1,12 @@
+pyproject.toml
+laravelpy_http_client/__init__.py
+laravelpy_http_client/client.py
+laravelpy_http_client/exceptions.py
+laravelpy_http_client/fake.py
+laravelpy_http_client/request.py
+laravelpy_http_client/response.py
+laravelpy_http_client.egg-info/PKG-INFO
+laravelpy_http_client.egg-info/SOURCES.txt
+laravelpy_http_client.egg-info/dependency_links.txt
+laravelpy_http_client.egg-info/requires.txt
+laravelpy_http_client.egg-info/top_level.txt
