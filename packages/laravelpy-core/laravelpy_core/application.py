@@ -227,9 +227,49 @@ class Application:
         for route in self._routes:
             # Simple route matching - check method and path
             if (route.get("method") == request.method or route.get("method") == "*") and \
-               request.path.startswith(route.get("path", "")):
+               self._path_matches(route.get("path", ""), request.path):
                 return route
         return None
+
+    def _path_matches(self, route_path: str, request_path: str) -> bool:
+        """Check if request_path matches route_path."""
+        # Exact match
+        if route_path == request_path:
+            return True
+
+        # Handle parameterized routes like /posts/{id}
+        if "{" in route_path and "}" in route_path:
+            import re
+            pattern = self._convert_to_pattern(route_path)
+            return bool(re.match(f"^{pattern}$", request_path))
+
+        return False
+
+    def _convert_to_pattern(self, path: str) -> str:
+        """Convert a route path to a regex pattern."""
+        import re
+        result = ""
+        i = 0
+        while i < len(path):
+            if path[i] == '{':
+                j = path.index('}', i)
+                param = path[i + 1:j]
+                if param.endswith('?'):
+                    param_name = param[:-1]
+                    result += r'(?P<' + param_name + r'>[^/]+)?'
+                else:
+                    result += r'(?P<' + param + r'>[^/]+)'
+                i = j + 1
+            elif path[i] == '/':
+                result += r'\/'
+                i += 1
+            else:
+                if path[i] in r'.^$+{}[]|\\':
+                    result += r'\\' + path[i]
+                else:
+                    result += path[i]
+                i += 1
+        return result
 
     def set_exception_handler(self, handler_class: type) -> None:
         """Set the exception handler class."""
@@ -243,9 +283,15 @@ class Application:
 
         # Default error response
         from .responses import JsonResponse
+        from .exceptions import NotFoundHttpException
+
+        status = 500
+        if isinstance(exception, NotFoundHttpException):
+            status = 404
+
         return JsonResponse(
             {"error": str(exception)},
-            status=500
+            status=status
         )
 
     def get_routes(self) -> List[dict]:

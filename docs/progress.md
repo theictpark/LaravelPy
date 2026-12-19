@@ -54,6 +54,7 @@
 - ✅ FormRequest integration - `packages/laravelpy-core/form_request.py`
 - ✅ Automatic response conversion - `packages/laravelpy-core/controller.py` + `responses.py`
 - ✅ Sync and async controller method support - `packages/laravelpy-core/controller.py`
+- ✅ Blade template engine (BladeCompiler, BladeViewFactory) - `packages/laravelpy-core/blade.py`
 - ✅ Jinja2 template engine with layout inheritance - `packages/laravelpy-core/view.py`
 - ✅ View composers and helpers - `packages/laravelpy-core/view.py`
 - ✅ Template components - `packages/laravelpy-core/view.py`

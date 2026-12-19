@@ -1,0 +1,2 @@
+[console_scripts]
+laravelpy = laravelpy_cli.cli:main

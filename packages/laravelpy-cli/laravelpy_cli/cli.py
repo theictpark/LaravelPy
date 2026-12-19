@@ -149,7 +149,7 @@ MAIL_FROM_NAME="${APP_NAME}"
 /storage/*.key
 .env
 .env.backup
-.phpunit.result.cache
+/.phpunit.result.cache
 Homestead.json
 Homestead.yaml
 npm-debug.log
@@ -343,14 +343,143 @@ class ServeCommand(Command):
         logger.info(f"Starting LaravelPy development server on {args.host}:{args.port}")
         logger.info("Press CTRL+C to stop")
 
-        # In a real implementation, this would start the HTTP server
-        # For now, just simulate
+        import http.server
+        import socketserver
+        import importlib.util
+        import sys
+        from pathlib import Path
+
+        # Load laravelpy-core Application
+        from laravelpy_core import Application, HttpKernel, Response, JsonResponse, NotFoundHttpException
+        from laravelpy_core import Route
+
+        app = Application()
+
+        # Monkey-patch Route classmethods to capture routes into _captured_routes
+        _captured_routes = []
+
+        def _make_capture_classmethod(http_method):
+            @classmethod
+            def f(cls, path, action=None, **kwargs):
+                route = Route(http_method, path, action, **kwargs)
+                _captured_routes.append(route)
+                return route
+            return f
+
+        for method_name, http_method in [
+            ("get", "GET"), ("post", "POST"), ("put", "PUT"), ("patch", "PATCH"),
+            ("delete", "DELETE"), ("options", "OPTIONS"), ("head", "HEAD"),
+        ]:
+            if not hasattr(Route, method_name):
+                setattr(Route, method_name, _make_capture_classmethod(http_method))
+            else:
+                original = getattr(Route, method_name)
+                def wrap_original(orig, http_method):
+                    @classmethod
+                    def f(cls, path, action=None, **kwargs):
+                        route = orig(path, action, **kwargs)
+                        _captured_routes.append(route)
+                        return route
+                    return f
+                setattr(Route, method_name, wrap_original(original, http_method))
+
+        # Load routes from the application's routes/web.py if it exists
+        cwd = Path.cwd()
+        routes_file = cwd / "routes" / "web.py"
+        if routes_file.exists():
+            spec = importlib.util.spec_from_file_location("routes_web", routes_file)
+            routes_mod = importlib.util.module_from_spec(spec)
+            sys.modules["routes_web"] = routes_mod
+            try:
+                spec.loader.exec_module(routes_mod)
+            except Exception as e:
+                logger.error(f"Failed to load routes: {e}")
+
+        # Register captured routes with the application
+        kernel = HttpKernel(app)
+        for route in _captured_routes:
+            app.route(method=route.method, path=route.path, action=route.action, name=route.name)
+
+        class LaravelPyHandler(http.server.BaseHTTPRequestHandler):
+            """HTTP request handler that dispatches to LaravelPy kernel."""
+
+            def log_message(self, format, *args):
+                logger.info("%s - %s" % (self.address_string(), format % args))
+
+            def _send_response(self, response):
+                """Send a Response object to the client."""
+                body = bytes(response)
+                self.send_response(response.status)
+                for key, value in response.headers.items():
+                    self.send_header(key, value)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def _handle_request(self):
+                """Handle an HTTP request through the LaravelPy kernel."""
+                # Parse path (strip query string)
+                path = self.path.split("?")[0]
+                method = self.command
+
+                # Build a simple request object
+                class Request:
+                    def __init__(self, handler):
+                        self.method = handler.command
+                        self.path = path
+                        self.query = handler.path.split("?")[1] if "?" in handler.path else ""
+                        self.headers = dict(handler.headers)
+                        self.body = b""
+                        content_length = int(handler.headers.get("Content-Length", 0))
+                        if content_length > 0:
+                            self.body = handler.rfile.read(content_length)
+
+                request = Request(self)
+
+                try:
+                    response = kernel.handle(request)
+                    self._send_response(response)
+                except NotFoundHttpException as e:
+                    from laravelpy_core import JsonResponse
+                    self._send_response(JsonResponse({"error": str(e)}, status=404))
+                except Exception as e:
+                    from laravelpy_core import JsonResponse
+                    logger.error(f"Server error: {e}")
+                    self._send_response(JsonResponse({"error": str(e)}, status=500))
+
+            def do_GET(self):
+                self._handle_request()
+
+            def do_POST(self):
+                self._handle_request()
+
+            def do_PUT(self):
+                self._handle_request()
+
+            def do_PATCH(self):
+                self._handle_request()
+
+            def do_DELETE(self):
+                self._handle_request()
+
+            def do_OPTIONS(self):
+                self._handle_request()
+
+            def do_HEAD(self):
+                self._handle_request()
+
+        # Boot the application
+        app.boot()
+
+        # Start the HTTP server
         try:
-            import time
-            while True:
-                time.sleep(1)
+            with socketserver.TCPServer((args.host, args.port), LaravelPyHandler) as httpd:
+                httpd.serve_forever()
         except KeyboardInterrupt:
             logger.info("\nServer stopped")
+        except OSError as e:
+            logger.error(f"Failed to start server: {e}")
+            return 1
 
         return 0
 
@@ -511,7 +640,7 @@ class {name}(Controller):
 
     def show(self, request: Request, id: int) -> Response:
         """Display the specified resource."""
-        return Response(f"Show {id}")
+        return Response(f"Show {{id}}")
 
     def store(self, request: Request) -> Response:
         """Store a newly created resource."""
@@ -519,7 +648,7 @@ class {name}(Controller):
 
     def update(self, request: Request, id: int) -> Response:
         """Update the specified resource."""
-        return Response(f"Updated {id}")
+        return Response(f"Updated {{id}}")
 
     def destroy(self, request: Request, id: int) -> Response:
         """Remove the specified resource."""
@@ -565,7 +694,7 @@ class {name}(Controller):
         item = {model_name}.find(id)
         if not item:
             return Response("Not found", status=404)
-        return Response(f"Edit form for {id}")
+        return Response(f"Edit form for {{id}}")
 
     def update(self, request: Request, id: int) -> Response:
         """Update the specified resource."""
@@ -839,8 +968,8 @@ class {name}(FormRequest):
         return True
 
     def rules(self) -> dict:
-        """Get the validation rules that apply to the request."""
-        return {{
+        """Get the validation rules that apply to this request."""
+        {{
             # "field": "required|string|max:255",
         }}
 '''
@@ -1170,7 +1299,7 @@ class MakeFactoryCommand(Command):
         if not name.endswith("Factory"):
             name += "Factory"
 
-        path = Path.cwd() / "database" / "factories" / f"{name}.py"
+        path = Path.cwd() / "database" / "factories" / f"{name}Factory.py"
         path.parent.mkdir(parents=True, exist_ok=True)
 
         model = args.model or "Model"
@@ -1180,7 +1309,7 @@ from laravelpy_database import Factory
 from app.Models.{model} import {model}
 
 
-class {name}(Factory):
+class {name}Factory(Factory):
     """{name} factory."""
 
     model = {model}
@@ -1226,7 +1355,7 @@ class {name}(Notification):
         return [MailChannel()]
 
     def to_mail(self, notifiable):
-        return ({{"subject": "Notification", "message": "Hello!"}})
+        return {{"subject": "Notification", "message": "Hello!"}}
 '''
         path.write_text(template)
         logger.info(f"Notification created: {path}")
@@ -1264,6 +1393,63 @@ class {name}(Mailable):
 '''
         path.write_text(template)
         logger.info(f"Mailable created: {path}")
+        return 0
+
+
+class MakeViewCommand(Command):
+    """Create a new Blade view."""
+
+    name = "make:view"
+    description = "Create a new Blade view template"
+
+    arguments = [
+        {"flags": ["name"], "kwargs": {"help": "Name of the view (e.g., posts.index)"}},
+    ]
+
+    options = [
+        {"flags": ["--blade"], "kwargs": {"action": "store_true", "help": "Create as Blade template (.blade.html)"}},
+        {"flags": ["--layout"], "kwargs": {"help": "Layout to extend"}},
+    ]
+
+    def handle(self, args: argparse.Namespace) -> int:
+        name = args.name
+        path = Path.cwd() / "resources" / "views" / f"{name.replace('.', '/')}.blade.html"
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        if args.layout:
+            template = f'@extends("{args.layout}")\n\n@section("content")\n\n@endsection'
+        else:
+            template = '''{{-- Blade Template --}}
+@extends("layouts.app")
+
+@section("content")
+
+@endsection'''
+
+        path.write_text(template)
+        logger.info(f"View created: {path}")
+
+        # Also create layout if requested
+        if args.layout:
+            layout_path = Path.cwd() / "resources" / "views" / "layouts" / f"{args.layout}.blade.html"
+            if not layout_path.exists():
+                layout_path.parent.mkdir(parents=True, exist_ok=True)
+                layout_template = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield("title", "LaravelPy")</title>
+    @vite("resources/css/app.css")
+</head>
+<body>
+    @yield("content")
+    @vite("resources/js/app.js")
+</body>
+</html>'''
+                layout_path.write_text(layout_template)
+                logger.info(f"Layout created: {layout_path}")
+
         return 0
 
 
@@ -1550,6 +1736,7 @@ COMMANDS = {
     "make:factory": MakeFactoryCommand,
     "make:notification": MakeNotificationCommand,
     "make:mail": MakeMailCommand,
+    "make:view": MakeViewCommand,
     "migrate": MigrateCommand,
     "migrate:rollback": MigrateRollbackCommand,
     "migrate:refresh": MigrateRefreshCommand,

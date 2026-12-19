@@ -227,6 +227,32 @@ class Router:
         pass
 
 
+# Make Route classmethods available for routes/web.py
+import importlib
+
+def _add_route_classmethods():
+    _route_classmethods = {}
+    for method_name, http_method in [
+        ("get", "GET"),
+        ("post", "POST"),
+        ("put", "PUT"),
+        ("patch", "PATCH"),
+        ("delete", "DELETE"),
+        ("options", "OPTIONS"),
+        ("head", "HEAD"),
+    ]:
+        if not hasattr(Route, method_name):
+            def make_classmethod(http_method):
+                @classmethod
+                def f(cls, path, action=None, **kwargs):
+                    route = Route(http_method, path, action, **kwargs)
+                    return route
+                return f
+            _route_classmethods[method_name] = make_classmethod(http_method)
+            setattr(Route, method_name, _route_classmethods[method_name])
+
+_add_route_classmethods()
+
 # Helper functions for fluent route API
 
 def get(path: str, action: Optional[Callable] = None, **kwargs: Any) -> Route:

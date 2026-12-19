@@ -59,17 +59,18 @@
 - [ ] Secure cookie defaults
 
 ## Phase 5: Controllers, MVC, Views and Dependency Injection
-- [ ] Base Controller implementation
-- [ ] Invokable and single-action controllers
-- [ ] Resource controllers
-- [ ] Controller middleware and dependency injection
-- [ ] Form request integration
-- [ ] Automatic response conversion
-- [ ] Sync and async controller methods
-- [ ] Jinja2 template engine with layout inheritance
-- [ ] View composers and helpers
-- [ ] Template components
-- [ ] Response types (View, JsonResponse, RedirectResponse, etc.)
+- ✅ Base Controller implementation
+- ✅ Invokable and single-action controllers
+- ✅ Resource controllers
+- ✅ Controller middleware and dependency injection
+- ✅ Form request integration
+- ✅ Automatic response conversion
+- ✅ Sync and async controller methods
+- ✅ Blade template engine (BladeCompiler, BladeViewFactory)
+- ✅ Jinja2 template engine with layout inheritance
+- ✅ View composers and helpers
+- ✅ Template components
+- ✅ Response types (View, JsonResponse, RedirectResponse, etc.)
 
 ## Phase 6: Database Manager, Query Builder and ORM
 - [ ] Query builder with all methods (select, where, join, group_by, having, etc.)

@@ -4,5 +4,6 @@ laravelpy_cli/cli.py
 laravelpy_cli.egg-info/PKG-INFO
 laravelpy_cli.egg-info/SOURCES.txt
 laravelpy_cli.egg-info/dependency_links.txt
+laravelpy_cli.egg-info/entry_points.txt
 laravelpy_cli.egg-info/requires.txt
 laravelpy_cli.egg-info/top_level.txt

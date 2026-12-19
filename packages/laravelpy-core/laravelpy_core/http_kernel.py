@@ -96,16 +96,14 @@ class HttpKernel:
         # 1. Run global middleware
         request = self.pipeline.run_global_middleware(request)
 
-        # 2. Match route
-        # Extract method and path from request
-        request_method = getattr(request, 'method', 'GET')
-        request_path = getattr(request, 'path', '/')
-        route = self.router.match(request_method, request_path)
+        # 2. Match route using Application's route matching (supports dict routes from app.route())
+        route = self.app._match_route(request)
 
         if route is None:
-            raise NotFoundHttpException(
+            e = NotFoundHttpException(
                 f"No route found for {request.method} {request.path}"
             )
+            return self.app.handle_exception(e)
 
         # 3. Run route middleware
         request = self.pipeline.run_route_middleware(request, route)
@@ -115,6 +113,10 @@ class HttpKernel:
             response = self._dispatch_to_controller(route, request)
         except HttpException as e:
             # Pass to exception handler
+            response = self.app.handle_exception(e)
+            return response
+        except NotFoundHttpException as e:
+            # Handle NotFoundHttpException from route matching
             response = self.app.handle_exception(e)
             return response
 
@@ -127,10 +129,14 @@ class HttpKernel:
         return response
 
     def _dispatch_to_controller(
-        self, route: "Route", request: Any
+        self, route: Any, request: Any
     ) -> Any:
         """Dispatch to the route's controller."""
-        action = route.action
+        # Handle both Route objects and dict routes from app.route()
+        if isinstance(route, dict):
+            action = route.get("action")
+        else:
+            action = route.action
 
         if action is None:
             raise HttpException(500, "No action defined for route")
@@ -169,21 +175,31 @@ class HttpKernel:
                 except Exception:
                     pass
 
-            # Fallback: if it's a function, just call it with the request
+            # Fallback: if it's a function, call it with or without request
             # This handles standalone controller functions and methods
             if callable(action):
                 # Check if it's a plain function (not a bound method)
                 if not hasattr(action, '__self__') or action.__self__ is None:
-                    # It's a standalone function - call it with request
+                    # It's a standalone function - try with request first, then without
                     try:
                         return action(request)
+                    except TypeError:
+                        # Function doesn't accept request parameter, call without
+                        try:
+                            return action()
+                        except Exception:
+                            pass
                     except Exception:
                         pass
 
-            # Last resort: try container.make with the action's class if detectable
-            # or just try to call the action with request
+            # Last resort: try calling the action with request, then without
             try:
                 return action(request)
+            except TypeError:
+                try:
+                    return action()
+                except Exception:
+                    pass
             except Exception:
                 pass
 
@@ -191,7 +207,7 @@ class HttpKernel:
 
     def _prepare_response(self, response: Any) -> Any:
         """Prepare the response for sending."""
-        from packages.laravelpy_core.responses import Response
+        from laravelpy_core.responses import Response, JsonResponse
 
         if response is None:
             return Response()
@@ -203,7 +219,6 @@ class HttpKernel:
             return Response(content=response)
 
         if isinstance(response, dict):
-            from packages.laravelpy_core.responses import JsonResponse
             return JsonResponse(response)
 
         # Try to convert to Response

@@ -42,6 +42,15 @@ from .view import (
     share,
     composer,
 )
+from .blade import (
+    BladeCompiler,
+    BladeTemplate,
+    BladeViewFactory,
+    get_blade_compiler,
+    get_blade_view_factory,
+    blade,
+    compile_blade_file,
+)
 from .form_request import (
     FormRequest,
     ValidatesRequests,
@@ -83,6 +92,13 @@ __all__ = [
     "view_exists",
     "share",
     "composer",
+    "BladeCompiler",
+    "BladeTemplate",
+    "BladeViewFactory",
+    "get_blade_compiler",
+    "get_blade_view_factory",
+    "blade",
+    "compile_blade_file",
     "FormRequest",
     "ValidatesRequests",
     "ValidationRule",

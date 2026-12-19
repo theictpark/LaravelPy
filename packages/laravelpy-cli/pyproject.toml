@@ -1,11 +1,14 @@
 [project]
 name = "laravelpy-cli"
 description = "Artisan CLI for LaravelPy framework"
-version = "0.1.0"
+version = "0.5.0"
 requires-python = ">=3.12"
 dependencies = [
     "laravelpy-core",
 ]
+
+[project.scripts]
+laravelpy = "laravelpy_cli.cli:main"
 
 [tool.poetry.group.dev]
 name = "development"

@@ -142,16 +142,20 @@ class MiddlewarePipeline:
         return next_middleware(0)
 
     def run_route_middleware(
-        self, request: Any, route: "Route"
+        self, request: Any, route: Any
     ) -> Any:
         """
         Run route-specific middleware.
 
         :param request: The incoming Request object
-        :param route: The matched Route object
+        :param route: The matched Route object or dict
         :return: The modified Request/Response object
         """
-        mw_names = route.middleware
+        # Handle both Route objects and dict routes from app.route()
+        if isinstance(route, dict):
+            mw_names = route.get("middleware", [])
+        else:
+            mw_names = route.middleware
 
         # Resolve middleware names to classes
         mw_classes: List[type] = []
