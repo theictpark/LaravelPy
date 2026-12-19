@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: laravelpy-cli
-Version: 0.5.0
+Version: 0.5.1
 Summary: Artisan CLI for LaravelPy framework
 Requires-Python: >=3.12
 Requires-Dist: laravelpy-core

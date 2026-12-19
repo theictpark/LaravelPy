@@ -255,6 +255,8 @@
   - ✅ `laravelpy test` - run tests
   - ✅ `laravelpy route:list` - list routes
   - ✅ `laravelpy about` - about info
+  - ✅ `key:generate` - generate application key
+  - ✅ `make:view` - create Blade view template
   - ✅ Generators:
     - ✅ make:controller (basic, resource, invokable)
     - ✅ make:model (with --migration, --factory, --seeder, --controller)

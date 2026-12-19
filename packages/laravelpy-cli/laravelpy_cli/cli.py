@@ -1551,7 +1551,41 @@ class DbSeedCommand(Command):
         return 0
 
 
-# Cache commands
+class KeyGenerateCommand(Command):
+    """Generate the application key."""
+
+    name = "key:generate"
+    description = "Generate the application key"
+
+    def handle(self, args: argparse.Namespace) -> int:
+        import secrets
+        import base64
+        key = base64.b64encode(secrets.token_bytes(32)).decode("utf-8")
+
+        env_path = Path.cwd() / ".env"
+
+        if env_path.exists():
+            lines = env_path.read_text().splitlines()
+            new_lines = []
+            found = False
+            for line in lines:
+                if line.startswith("APP_KEY="):
+                    new_lines.append(f"APP_KEY=base64:{key}")
+                    found = True
+                else:
+                    new_lines.append(line)
+
+            if not found:
+                new_lines.append(f"APP_KEY=base64:{key}")
+
+            env_path.write_text("\n".join(new_lines))
+            logger.info("Application key set successfully.")
+        else:
+            env_path.write_text(f"APP_KEY=base64:{key}")
+            logger.info(".env file created with application key.")
+
+        return 0
+
 class CacheClearCommand(Command):
     """Flush the application cache."""
 
@@ -1743,6 +1777,7 @@ COMMANDS = {
     "migrate:fresh": MigrateFreshCommand,
     "migrate:status": MigrateStatusCommand,
     "db:seed": DbSeedCommand,
+    "key:generate": KeyGenerateCommand,
     "cache:clear": CacheClearCommand,
     "config:clear": ConfigClearCommand,
     "config:cache": ConfigCacheCommand,
@@ -1777,7 +1812,7 @@ def create_parser() -> argparse.ArgumentParser:
 
     # Group commands by category
     categories = {
-        "Application": ["new", "serve", "test", "about"],
+        "Application": ["new", "serve", "test", "about", "key:generate"],
         "Routing": ["route:list", "route:cache"],
         "Database": ["migrate", "migrate:rollback", "migrate:refresh", "migrate:fresh", "migrate:status", "db:seed"],
         "Cache & Config": ["cache:clear", "config:clear", "config:cache", "view:clear"],
