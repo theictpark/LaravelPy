@@ -13,6 +13,13 @@ from pathlib import Path
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
 
+# Get version from package metadata
+try:
+    from importlib.metadata import version as pkg_version
+    __version__ = pkg_version("laravelpy-cli")
+except Exception:
+    __version__ = "0.1.0"
+
 
 class Command:
     """Base class for all CLI commands."""
@@ -239,9 +246,9 @@ def get_application() -> Application:
 """)
 
         # routes/web.py
-        (path / "routes" / "web.py").write_text("""from laravelpy_core import Route
+        (path / "routes" / "web.py").write_text("""from laravelpy_core import Route, view
 
-Route.get("/", lambda: {"message": "Welcome to LaravelPy!"})
+Route.get("/", lambda: view("welcome"))
 """)
 
         # routes/api.py
@@ -351,7 +358,7 @@ class ServeCommand(Command):
 
         # Load laravelpy-core Application
         from laravelpy_core import Application, HttpKernel, Response, JsonResponse, NotFoundHttpException
-        from laravelpy_core import Route
+        from laravelpy_core import Route, view
 
         app = Application()
 
@@ -551,7 +558,7 @@ class AboutCommand(Command):
 
         print("LaravelPy Framework")
         print("=" * 40)
-        print(f"Version: 0.1.0")
+        print(f"Version: {__version__}")
         print(f"Python: {sys.version.split()[0]}")
         print(f"Core Package: laravelpy-core")
         print()
@@ -1805,7 +1812,7 @@ def create_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="version",
-        version="LaravelPy 0.1.0",
+        version=f"LaravelPy {__version__}",
     )
 
     subparsers = parser.add_subparsers(dest="command", help="Available commands")

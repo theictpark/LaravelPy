@@ -581,6 +581,7 @@ class TestMailFake:
             metadata={},
         )
         fake.record_sent(envelope)
+        fake.record_sent(envelope)
         fake.assert_sent(2)
 
     def test_assert_sent_count_fails(self):
@@ -858,6 +859,7 @@ class TestMailManagerFake:
     def test_assert_not_sent(self):
         config = MailConfig(default="array", from_email="test@example.com")
         manager = MailManager(config=config)
+        fake = manager.fake()
         manager.assert_not_sent()
 
     def test_assert_not_sent_fails(self):

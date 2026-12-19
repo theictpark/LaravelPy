@@ -208,9 +208,14 @@ class HttpKernel:
     def _prepare_response(self, response: Any) -> Any:
         """Prepare the response for sending."""
         from laravelpy_core.responses import Response, JsonResponse
+        from laravelpy_core.view import ViewResponse
 
         if response is None:
             return Response()
+
+        if isinstance(response, ViewResponse):
+            # ViewResponse will auto-render when converted to bytes/str
+            return response
 
         if isinstance(response, Response):
             return response
