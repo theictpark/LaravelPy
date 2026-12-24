@@ -1404,41 +1404,163 @@ class {name}(Mailable):
 
 
 class MakeViewCommand(Command):
-    """Create a new Blade view."""
+    """Create a new Jinja2 view template or scaffold views for a model."""
 
     name = "make:view"
-    description = "Create a new Blade view template"
+    description = "Create a new Jinja2 view template or scaffold views for a model"
 
     arguments = [
-        {"flags": ["name"], "kwargs": {"help": "Name of the view (e.g., posts.index)"}},
+        {"flags": ["name"], "kwargs": {"help": "Name of the view or directory (e.g., posts.index or posts/*)"}},
+        {"flags": ["model"], "kwargs": {"nargs": "?", "help": "Model name for scaffolding (e.g. Post)"}},
     ]
 
     options = [
-        {"flags": ["--blade"], "kwargs": {"action": "store_true", "help": "Create as Blade template (.blade.html)"}},
         {"flags": ["--layout"], "kwargs": {"help": "Layout to extend"}},
     ]
 
     def handle(self, args: argparse.Namespace) -> int:
         name = args.name
-        path = Path.cwd() / "resources" / "views" / f"{name.replace('.', '/')}.blade.html"
+        model_name = args.model
+
+        # Check if scaffold request (e.g., posts/* or posts with model)
+        is_scaffold = name.endswith("/*") or (model_name is not None)
+        if name.endswith("/*"):
+            dir_name = name[:-2]
+        else:
+            dir_name = name.split(".")[0] if "." in name else name
+
+        if is_scaffold:
+            if not model_name:
+                # Infer model name from directory name (e.g. posts -> Post)
+                singular = dir_name[:-1] if dir_name.endswith("s") else dir_name
+                model_name = singular.capitalize()
+
+            # Check if model exists in app/Models/
+            model_path = Path.cwd() / "app" / "Models" / f"{model_name}.py"
+            if not model_path.exists():
+                logger.error(f"Error: Model '{model_name}' not exit")
+                return 1
+
+            # Extract fields from model fillable list
+            fields = ["id", "name", "description", "status"]
+            try:
+                content = model_path.read_text()
+                import re
+                match = re.search(r'fillable\s*=\s*\[(.*?)\]', content, re.DOTALL)
+                if match:
+                    parsed_fields = re.findall(r'["\'](.*?)["\']', match.group(1))
+                    if parsed_fields:
+                        fields = parsed_fields
+            except Exception:
+                pass
+
+            views_dir = Path.cwd() / "resources" / "views" / dir_name
+            views_dir.mkdir(parents=True, exist_ok=True)
+
+            # 1. index.html
+            th_cols = "\n                    ".join(f"<th>{f.replace('_', ' ').capitalize()}</th>" for f in fields)
+            td_cols = "\n                    ".join(f"<td>{{{{ item.{f} }}}}</td>" for f in fields)
+            index_tmpl = f"""{{% extends "layouts/app.html" %}}
+
+{{% block content %}}
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">{model_name} List</h1>
+        <a href="/{dir_name}/create" class="bg-blue-500 text-white px-4 py-2 rounded">Create New</a>
+    </div>
+    <table class="min-w-full bg-white border">
+        <thead>
+            <tr>
+                {th_cols}
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{% for item in items %}}
+            <tr>
+                {td_cols}
+                <td>
+                    <a href="/{dir_name}/{{{{ item.id }}}}/edit">Edit</a>
+                    <a href="/{dir_name}/{{{{ item.id }}}}/delete">Delete</a>
+                </td>
+            </tr>
+            {{% endfor %}}
+        </tbody>
+    </table>
+</div>
+{{% endblock %}}
+"""
+            (views_dir / "index.html").write_text(index_tmpl)
+            logger.info(f"View created: {views_dir / 'index.html'}")
+
+            # 2. create.html
+            create_inputs = "\n        ".join(
+                f'<div><label>{f.replace("_", " ").capitalize()}:</label><input type="text" name="{f}"></div>'
+                for f in fields if f not in ["id", "created_at", "updated_at"]
+            )
+            create_tmpl = f"""{{% extends "layouts/app.html" %}}
+
+{{% block content %}}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-6">Create {model_name}</h1>
+    <form action="/{dir_name}" method="POST">
+        {{{{ csrf_field() }}}}
+        {create_inputs}
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded mt-4">Save</button>
+    </form>
+</div>
+{{% endblock %}}
+"""
+            (views_dir / "create.html").write_text(create_tmpl)
+            logger.info(f"View created: {views_dir / 'create.html'}")
+
+            # 3. delete.html
+            delete_tmpl = f"""{{% extends "layouts/app.html" %}}
+
+{{% block content %}}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-6 text-red-600">Delete {model_name}</h1>
+    <p>Are you sure you want to delete this {model_name}?</p>
+    <form action="/{dir_name}/{{{{ item.id }}}}" method="POST" class="mt-4">
+        {{{{ csrf_field() }}}}
+        {{{{ method_field("DELETE") }}}}
+        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Delete</button>
+        <a href="/{dir_name}" class="ml-4">Cancel</a>
+    </form>
+</div>
+{{% endblock %}}
+"""
+            (views_dir / "delete.html").write_text(delete_tmpl)
+            logger.info(f"View created: {views_dir / 'delete.html'}")
+
+            return 0
+
+        # Regular single view creation
+        layout_name = args.layout
+        if layout_name and layout_name.startswith("layouts/"):
+            layout_name = layout_name[len("layouts/"):]
+        if layout_name and layout_name.endswith(".html"):
+            layout_name = layout_name[:-5]
+
+        path = Path.cwd() / "resources" / "views" / f"{name.replace('.', '/')}.html"
         path.parent.mkdir(parents=True, exist_ok=True)
 
         if args.layout:
-            template = f'@extends("{args.layout}")\n\n@section("content")\n\n@endsection'
+            template = f'{{% extends "{args.layout}" %}}\n\n{{% block content %}}\n\n{{% endblock %}}'
         else:
-            template = '''{{-- Blade Template --}}
-@extends("layouts.app")
+            template = '''{% extends "layouts/app.html" %}
 
-@section("content")
+{% block content %}
 
-@endsection'''
+{% endblock %}'''
 
         path.write_text(template)
         logger.info(f"View created: {path}")
 
         # Also create layout if requested
         if args.layout:
-            layout_path = Path.cwd() / "resources" / "views" / "layouts" / f"{args.layout}.blade.html"
+            layout_fs_name = layout_name or "app"
+            layout_path = Path.cwd() / "resources" / "views" / "layouts" / f"{layout_fs_name}.html"
             if not layout_path.exists():
                 layout_path.parent.mkdir(parents=True, exist_ok=True)
                 layout_template = '''<!DOCTYPE html>
@@ -1446,17 +1568,78 @@ class MakeViewCommand(Command):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield("title", "LaravelPy")</title>
-    @vite("resources/css/app.css")
+    <title>{{ title or "LaravelPy" }}</title>
 </head>
 <body>
-    @yield("content")
-    @vite("resources/js/app.js")
+    {% block content %}
+    {% endblock %}
 </body>
 </html>'''
                 layout_path.write_text(layout_template)
                 logger.info(f"Layout created: {layout_path}")
 
+        return 0
+
+
+class MakeMigrationCommand(Command):
+    """Create a new migration file."""
+
+    name = "make:migration"
+    description = "Create a new migration file"
+
+    arguments = [
+        {"flags": ["name"], "kwargs": {"help": "Name of the migration (e.g. create_users_table)"}},
+    ]
+
+    options = [
+        {"flags": ["--create"], "kwargs": {"help": "The table to be created"}},
+        {"flags": ["--table"], "kwargs": {"help": "The table to migrate"}},
+    ]
+
+    def handle(self, args: argparse.Namespace) -> int:
+        from datetime import datetime
+        name = args.name
+        timestamp = datetime.now().strftime("%Y_%m_%d_%H%M%S")
+        filename = f"{timestamp}_{name}.py"
+        path = Path.cwd() / "database" / "migrations" / filename
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        table = args.create or args.table or name.replace("create_", "").replace("_table", "")
+        is_create = bool(args.create or name.startswith("create_"))
+        class_name = "".join(x.capitalize() for x in name.split("_"))
+
+        if is_create:
+            body = f'''        schema.create("{table}", lambda table: {{
+            table.id()
+            table.timestamps()
+        }})'''
+            down_body = f'        schema.drop_if_exists("{table}")'
+        else:
+            body = f'''        schema.table("{table}", lambda table: {{
+            # Add columns
+            pass
+        }})'''
+            down_body = f'''        schema.table("{table}", lambda table: {{
+            # Revert columns
+            pass
+        }})'''
+
+        template = f'''"""Migration: {name}."""
+
+from laravelpy_database import Migration, Blueprint
+
+
+class {class_name}(Migration):
+    """Migration {name}."""
+
+    def up(self, schema: Blueprint) -> None:
+{body}
+
+    def down(self, schema: Blueprint) -> None:
+{down_body}
+'''
+        path.write_text(template)
+        logger.info(f"Migration created: {path}")
         return 0
 
 
@@ -1778,6 +1961,7 @@ COMMANDS = {
     "make:notification": MakeNotificationCommand,
     "make:mail": MakeMailCommand,
     "make:view": MakeViewCommand,
+    "make:migration": MakeMigrationCommand,
     "migrate": MigrateCommand,
     "migrate:rollback": MigrateRollbackCommand,
     "migrate:refresh": MigrateRefreshCommand,
@@ -1831,7 +2015,7 @@ def create_parser() -> argparse.ArgumentParser:
             "make:controller", "make:model", "make:middleware", "make:service",
             "make:request", "make:resource", "make:policy", "make:event",
             "make:listener", "make:job", "make:command", "make:seeder",
-            "make:factory", "make:notification", "make:mail",
+            "make:factory", "make:notification", "make:mail", "make:view", "make:migration",
         ],
     }
 
